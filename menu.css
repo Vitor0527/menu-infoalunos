@@ -1,0 +1,129 @@
+
+@import url(cores.css);
+
+.menu-toggle-checkbox { display: none; }
+
+.menu-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	margin-right: .5rem;
+}
+
+.hamburger {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 24px;
+}
+
+.hamburger span {
+	display: block;
+	width: 100%;
+	height: 2px;
+	background: var(--text);
+	border-radius: 2px;
+	transition: transform .3s ease, opacity .3s ease;
+}
+
+.sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 100vh;
+	width: 280px;
+	background: var(--surface);
+	border-right: 1px solid var(--border);
+	box-shadow: var(--elev);
+	transform: translateX(-100%);
+	transition: transform .5s ease;
+	z-index: 100;
+	overflow-y: auto;
+}
+
+.menu-toggle-checkbox:checked ~ .sidebar {
+	transform: translateX(0);
+}
+
+.menu-toggle-checkbox:checked ~ .sidebar-overlay {
+	opacity: 1;
+	pointer-events: all;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu-item:hover,
+.menu-item:focus {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  outline: none;
+}
+
+.submenu {
+  list-style: none;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.submenu-item {
+  display: block;
+  padding: 10px 20px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.submenu-item:hover,
+.submenu-item:focus {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  outline: none;
+}
+
+.menu-item.active {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  font-weight: 600;
+}
+
+.arrow {
+  float: right;
+}
+
+.menu-details[open] > summary .arrow {
+  transform: rotate(90deg);
+}
+
+.menu-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-details > summary:focus {
+  outline: none;
+}

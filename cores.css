@@ -1,0 +1,21 @@
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#f2f5f8, #0f1114);
+	--surface: light-dark(#ffffff, #171a1f);
+	--text: light-dark(#111827, #e5e7eb);
+	--muted: light-dark(#4b5563, #d1d5db);
+	--primary: light-dark(#5b7cfa, #7aa2ff);
+	--primary-contrast: #ffffff;
+	--focus: #22c55e;
+	--error: #ef4444;
+	--success: #22c55e;
+	--border: light-dark(#e5e7eb, #2a2f38);
+	--shadow: 0 10px 25px color-mix(in oklab, #000, transparent 80%);
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: var(--bg);
+	color: var(--text);
+}
